@@ -404,7 +404,7 @@ def fetch_browse_channel_page(
     }
     if encoded_ct:
         payload["EncodedCT"] = encoded_ct
-    return post_json_with_retry(endpoint, payload, headers=headers, ssl_ctx=ssl_ctx, timeout=45)
+    return post_json_with_retry(endpoint, payload, headers=headers, ssl_ctx=ssl_ctx, timeout=45, max_retries=5)
 
 
 def discover_browse_categories(
